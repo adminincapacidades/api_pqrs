@@ -50,7 +50,6 @@ with engine.connect() as conn:
         )
     """))
 
-    # Datos de prueba
     conn.execute(text("""
         INSERT OR IGNORE INTO vista_pqrs_tunel_agentes (
             id, numero_incapacidad, identificacion, nombre_colaborador,

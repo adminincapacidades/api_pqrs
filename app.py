@@ -195,11 +195,9 @@ def update_pqrs(incapacidad_id):
     """Actualiza numero_radicado y fecha_radicado en la tabla incapacidad_pqrs."""
     data = request.get_json(silent=True) or {}
 
-    # Se exige al menos uno de los campos editables
     if 'numero_radicado' not in data and 'fecha_radicado' not in data:
         return jsonify({'error': 'Debe enviar numero_radicado y/o fecha_radicado para actualizar'}), 400
 
-    # Buscar el registro por incapacidad_id
     registro = IncapacidadPQRS.query.filter_by(incapacidad_id=incapacidad_id).first()
     if not registro:
         return jsonify({'error': 'Registro no encontrado en incapacidad_pqrs'}), 404
