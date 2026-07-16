@@ -6,9 +6,9 @@ After=network.target
 Type=notify
 User=www-data
 Group=www-data
-WorkingDirectory=/opt/api_pqrs
-EnvironmentFile=/opt/api_pqrs/.env
-ExecStart=/opt/api_pqrs/venv/bin/gunicorn --config gunicorn.conf.py wsgi:app
+WorkingDirectory=/home/spaces/api_pqrs
+EnvironmentFile=/home/spaces/api_pqrs/.env
+ExecStart=/home/spaces/api_pqrs/flask_api/bin/gunicorn --config gunicorn.conf.py wsgi:app
 ExecReload=/bin/kill -s HUP $MAINPID
 ExecStop=/bin/kill -s TERM $MAINPID
 KillMode=mixed
@@ -16,7 +16,6 @@ TimeoutStopSec=30
 Restart=on-failure
 RestartSec=5
 
-# Crear directorio para el socket y el pid antes de iniciar
 RuntimeDirectory=api_pqrs
 RuntimeDirectoryMode=0755
 

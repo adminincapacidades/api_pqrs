@@ -49,7 +49,7 @@ backlog = int(os.environ.get('GUNICORN_BACKLOG', 2048))
 proc_name = 'api_pqrs'
 
 # Logs: en EC2 podés mandar a archivos o a syslog; aquí usamos archivos.
-log_dir = os.environ.get('GUNICORN_LOG_DIR', '/var/log/api_pqrs')
+log_dir = os.environ.get('GUNICORN_LOG_DIR', './log/api_pqrs')
 os.makedirs(log_dir, exist_ok=True)
 accesslog = os.environ.get('GUNICORN_ACCESS_LOG', os.path.join(log_dir, 'access.log'))
 errorlog = os.environ.get('GUNICORN_ERROR_LOG', os.path.join(log_dir, 'error.log'))
@@ -68,7 +68,7 @@ reload = os.environ.get('GUNICORN_RELOAD', 'false').lower() in ('true', '1', 'ye
 capture_output = True
 
 # Preload app: ahorra memoria al compartir código entre workers.
-preload_app = True
+preload_app = False
 
 
 def on_starting(server):

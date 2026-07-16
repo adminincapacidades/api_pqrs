@@ -44,7 +44,7 @@ class VistaPQRS(db.Model):
     correo_pqrs = db.Column(db.String(150))
     estado = db.Column(db.String(120))
     fecha_radicacion = db.Column(db.Date)
-    pqr_eps_id = db.Column(db.BigInteger)
+    nombre_eps = db.Column(db.String(100))
     numero_radicado_pqr = db.Column(db.String(500))
     fecha_radicado = db.Column(db.Date)
     fecha_respuesta = db.Column(db.Date)
@@ -66,7 +66,7 @@ class VistaPQRS(db.Model):
             'correo_pqrs': self.correo_pqrs,
             'estado': self.estado,
             'fecha_radicacion': self.fecha_radicacion.isoformat() if self.fecha_radicacion else None,
-            'pqr_eps_id': self.pqr_eps_id,
+            'nombre_eps': self.nombre_eps,
             'numero_radicado_pqr': self.numero_radicado_pqr,
             'fecha_radicado': self.fecha_radicado.isoformat() if self.fecha_radicado else None,
             'fecha_respuesta': self.fecha_respuesta.isoformat() if self.fecha_respuesta else None,
